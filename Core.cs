@@ -30,6 +30,8 @@ internal static class Core
     public static GenerateCastleSystem GenerateCastle { get; private set; }
     public static PrefabCollectionSystem PrefabCollection { get; } = Server.GetExistingSystemManaged<PrefabCollectionSystem>();
 
+    public static ManualLogSource Log { get; } = Plugin.PluginLog;
+
     public static GlowService GlowService { get; } = new();
     public static PrefabRemapService PrefabRemap { get; } = new();
     public static RespawnPreventionService RespawnPrevention { get; private set; }
@@ -46,8 +48,6 @@ internal static class Core
 			return serverScriptMapper;
 		}
 	}
-
-    public static ManualLogSource Log { get; } = Plugin.PluginLog;
 
     static MonoBehaviour monoBehaviour;
 
