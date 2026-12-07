@@ -943,11 +943,16 @@ namespace KindredSchematics.Services
 
             if (fallbackHeart.TryGetValue(charEntity, out var heartInfo))
             {
-                castleHeartEntity = heartInfo.CastleHeart;
-                MakeHeartUsableEverywhere(castleHeartEntity);
-                ownerDoors = heartInfo.OwnerDoors;
-                ownerChests = heartInfo.OwnerChests;
-                return;
+                if (heartInfo.CastleHeart == Entity.Null || Core.EntityManager.Exists(heartInfo.CastleHeart))
+                {
+                    castleHeartEntity = heartInfo.CastleHeart;
+                    MakeHeartUsableEverywhere(castleHeartEntity);
+                    ownerDoors = heartInfo.OwnerDoors;
+                    ownerChests = heartInfo.OwnerChests;
+                    return;
+                }
+
+                fallbackHeart.Remove(charEntity);
             }
 
             if (charEntity.Has<TeamReference>())
