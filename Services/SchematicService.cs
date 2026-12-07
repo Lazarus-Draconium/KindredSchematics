@@ -729,7 +729,8 @@ namespace KindredSchematics.Services
                                     entity.Write(new Team() { Value = teamData.TeamValue, FactionIndex = -1 });
 
                                     entity.Add<UserOwner>();
-                                    entity.Write(heartInfo.CastleHeart.Read<UserOwner>());
+                                    if (heartInfo.CastleHeart != Entity.Null)
+                                        entity.Write(heartInfo.CastleHeart.Read<UserOwner>());
                                 }
 
                                 if (entity.Has<TeamReference>() && !teamRef.Equals(Entity.Null))

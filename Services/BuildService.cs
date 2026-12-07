@@ -725,7 +725,8 @@ class BuildService
                 entity.Write(new Team() { Value = teamData.TeamValue, FactionIndex = -1 });
 
                 entity.Add<UserOwner>();
-                entity.Write(castleHeartEntity.Read<UserOwner>());
+                if (castleHeartEntity != Entity.Null)
+                    entity.Write(castleHeartEntity.Read<UserOwner>());
             }
 
             if (entity.Has<TeamReference>() && !teamRef.Equals(Entity.Null))
